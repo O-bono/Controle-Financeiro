@@ -14,63 +14,44 @@ print ("#" * 30)
 print ("#BEM VINDO A LINHA DE CONTROLE FINANCEIRO")
 print ("#" * 30)
 
-def adicionar_receita (receitas):
-    while True:
-                print ("\n" * 20)
-                print ("#" * 30 )
-                print ("MENU DE RECEITA")
-                print ("#" * 30 )
-                print ("Quantas receitas você deseja inserir?\n  ")
-                print ("Caso deseje voltar para o menu principal, digite -1")
-                try:
-                    receita = float (input("Digite o número: "))
-                    receitas.append(receita)
-                    if receita==-1:
-                        break
-                    else:
-                        continue
-                except ValueError:
-                     print ("Valor inserido corretamente, por favor, digite apenas números. Caso deseje escrever um número com vírgula, troque a vígula pelo .\
-                            exemplo: 18.29 = 18,29")
-                except TypeError:
-                     print ("Por favor, digite apenas números")
-                except Exception:
-                     print ("Algo deu errado por favor faça o comando novamente ou retorne ao menu principal e, posteriormente, acesse esse menu")
 
-def adicionar_despesa(despesas):
-    while True: 
-                print ("\n" * 20)
-                print ("#" * 30 )
-                print ("MENU DE Despesa")
-                print ("#" * 30 )
-                print ("Quantas despesas você deseja inserir?\n  ")
-                print ("Caso deseje voltar para o menu principal, digite -1")
-                try:
-                    gasto = float (input("Digite o número:"))
-                    despesas.append(gasto)
-                    if gasto==-1:
-                        break
-                except ValueError:
-                        print ("Valor inserido corretamente, por favor, digite apenas números. Caso deseje escrever um número com vírgula, troque a vígula pelo .\
-                            exemplo: 18.29 = 18,29")
-                except TypeError:
-                        print ("Por favor, digite apenas números")
-                except Exception:
-                        print ("Algo deu errado por favor faça o comando novamente ou retorne ao menu principal e, posteriormente, acesse esse menu")
-    
+
 def varias_movientacoes(receitas, despesas):
      
      while True:
         print("MENU DE MOVIMENTAÇÕES")
-        if not receitas and not despesas:
-                 print("Nenhuma movimentação registrada ainda.")
-        else:
-                 print("\nRECEITAS:")
-                 for r in receitas:
-                     print(f"  + R${r:.2f}")
-                 print("\nDESPESAS:")
-                 for d in despesas:
-                     print(f"  - R${d:.2f}")
+        tipo= input("Digite o tipo da movimentação (Receita) ou (Despesa): ").lower()
+        valor=int (input("Digite o valor da movimentação: "))
+        descricao=input("Digite a descrição (ex: salário, aluguel, bebidas, enfim.): ")
+        escolha=input("Caso deseje voltar para o menu principal, digite 'a', caso queira continuar digite b").lower()
+        movimentacao={
+                     "Tipo": tipo,
+                     "Valor": valor,
+                     "Descrição": descricao,
+                }
+
+        
+        if escolha=="b":
+             break
+        elif escolha =="a":
+
+         if tipo=='receita':
+             print ("Valor adicionado em Receitas! ")
+             receitas.append(movimentacao)
+         elif tipo=='despesa':
+              print ("Valor adicionado em Despesas! ")
+              despesas.append(movimentacao)
+         else:
+              print ("Tipo inserido está incorreto, por favor, escreva novamente, se atentando aos erros ")
+              continue
+        
+         
+         movimentacao(movimentacoes, "receita")
+         movimentacao(movimentacoes, "despesa")
+         movimentacoes.append(movimentacao)
+        else: 
+             print ("Insira um valor correto para a escolha.")
+             continue
 def saldo_total (receitas, despesas):
      while True:
                  print ("\n" * 20)
@@ -91,28 +72,18 @@ def relatorio_transacoes():
 
 while True: 
     print ("Faça a sua escolha, o que você deseja fazer?\n")
-    escolha= int(input("1-Adicionar receita\n2-Adicionar Despesa\n3-Ver a Lista de Movimentações\n4-Ver Saldo\n5-Ver o relatório\n6-Sair\n Digite sua resposta: "))
+    escolha= int(input("1-Adicionar receta ou despesas\n2-Ver Saldo\n3-Ver o relatório\n4-Sair\n Digite sua resposta: "))
 
     if (escolha==1):
-        print (adicionar_receita)
-                    
-        
+        print (varias_movientacoes(receitas, despesas))         
 
+    elif (escolha==2):
+        print (saldo_total(receitas, despesas))
 
-    if (escolha==2):
-        print (adicionar_despesa)
-        
+    elif (escolha==3):
+        print (relatorio_transacoes())
 
-        
-    elif escolha == 3:
-        print (varias_movientacoes)
     elif (escolha==4):
-        print (saldo_total)
-
-    elif (escolha==5):
-        print (relatorio_transacoes)
-
-    elif (escolha==6):
      print ("Saindo, até uma próxima")
      break
      
